@@ -1,0 +1,138 @@
+{% extends 'home.html' %}
+{% load static %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+  <!-- Page Header -->
+<div class="container-fluid page-header py-5">
+    <h1 class="text-center text-white display-6">About Us</h1>
+    <ol class="breadcrumb justify-content-center mb-0">
+        <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
+        <li class="breadcrumb-item active text-white">About Us</li>
+    </ol>
+</div>
+
+<!-- About Section -->
+<div class="container-fluid py-5">
+    <div class="container">
+        <div class="row g-5 align-items-center">
+
+            <!-- Image -->
+            <div class="col-lg-6">
+                <img src="{% static 'img/hero-img-2.jpg' %}" class="img-fluid rounded shadow" alt="About Green Bites">
+            </div>
+
+            <!-- Content -->
+            <div class="col-lg-6">
+                <h5 class="text-primary">Welcome to Green Bites</h5>
+                <h1 class="mb-4">Fresh Fruits & Vegetables Delivered to Your Doorstep</h1>
+
+                <p class="mb-4">
+                    At Green Bites, we believe that healthy living starts with fresh,
+                    natural, and organic food. We carefully source premium fruits and
+                    vegetables directly from trusted farms to ensure the highest quality
+                    reaches your family.
+                </p>
+
+                <p class="mb-4">
+                    Our mission is to make healthy eating simple, affordable, and
+                    accessible for everyone. Whether you're shopping for daily groceries
+                    or nutritious seasonal produce, Green Bites is your trusted partner
+                    for freshness and quality.
+                </p>
+            
+     
+
+                <a href="{% url 'shop' %}" class="btn btn-primary rounded-pill px-4 py-3">
+                    Explore Products
+                </a>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- Features -->
+<div class="container-fluid bg-light py-5">
+    <div class="container">
+        <div class="text-center mx-auto mb-5" style="max-width: 700px;">
+            <h1>Why Choose Green Bites?</h1>
+            <p>Freshness, Quality, and Customer Satisfaction are our top priorities.</p>
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-md-6 col-lg-3">
+                <div class="text-center p-4 bg-white rounded shadow-sm h-100">
+                    <i class="fas fa-leaf fa-3x text-success mb-3"></i>
+                    <h5>100% Fresh</h5>
+                    <p>Hand-picked fruits and vegetables delivered fresh every day.</p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="text-center p-4 bg-white rounded shadow-sm h-100">
+                    <i class="fas fa-shipping-fast fa-3x text-success mb-3"></i>
+                    <h5>Fast Delivery</h5>
+                    <p>Quick and reliable delivery right to your doorstep.</p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="text-center p-4 bg-white rounded shadow-sm h-100">
+                    <i class="fas fa-award fa-3x text-success mb-3"></i>
+                    <h5>Premium Quality</h5>
+                    <p>Only the finest and healthiest produce reaches our customers.</p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="text-center p-4 bg-white rounded shadow-sm h-100">
+                    <i class="fas fa-headset fa-3x text-success mb-3"></i>
+                    <h5>Customer Support</h5>
+                    <p>Dedicated support team available whenever you need assistance.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- Statistics -->
+<div class="container-fluid py-5">
+    <div class="container">
+        <div class="row text-center g-4">
+
+            <div class="col-md-3">
+                <h1 class="text-primary">5000+</h1>
+                <h5>Happy Customers</h5>
+            </div>
+
+            <div class="col-md-3">
+                <h1 class="text-primary">100+</h1>
+                <h5>Fresh Products</h5>
+            </div>
+
+            <div class="col-md-3">
+                <h1 class="text-primary">50+</h1>
+                <h5>Partner Farms</h5>
+            </div>
+
+            <div class="col-md-3">
+                <h1 class="text-primary">24/7</h1>
+                <h5>Customer Support</h5>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+</body>
+</html>

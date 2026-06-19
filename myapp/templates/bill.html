@@ -1,0 +1,132 @@
+{% extends 'home.html' %}
+{% block content %}
+
+<style>
+    @media print {
+        .no-print {
+            display: none;
+        }
+
+        body {
+            background: white !important;
+        }
+
+        .card {
+            border: none !important;
+            box-shadow: none !important;
+        }
+    }
+</style>
+
+<div class="container my-5">
+    <div class="card shadow p-4">
+
+        <div class="text-center mb-4">
+            <h2 class="text-success">GREEN BITES</h2>
+            <h4>Order Placed Successfully ✅</h4>
+            <p><strong>Date:</strong> {{ current_date }}</p>
+        </div>
+
+        <hr>
+
+        <h4 class="mb-3">Billing Details</h4>
+
+        <table class="table table-bordered">
+            <tr>
+                <th width="30%">Name</th>
+                <td>{{ data.name }}</td>
+            </tr>
+
+            <tr>
+                <th>Address</th>
+                <td>{{ data.address }}</td>
+            </tr>
+
+            <tr>
+                <th>Town</th>
+                <td>{{ data.town }}</td>
+            </tr>
+
+            <tr>
+                <th>Postcode</th>
+                <td>{{ data.postcode }}</td>
+            </tr>
+
+            <tr>
+                <th>Mobile</th>
+                <td>{{ data.mobile }}</td>
+            </tr>
+
+            <tr>
+                <th>Email Address</th>
+                <td>{{ data.email }}</td>
+            </tr>
+
+            <tr>
+                <th>Order Notes</th>
+                <td>{{ data.ordernotes }}</td>
+            </tr>
+        </table>
+        <h4 class="mt-4">Order Details</h4>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Product Name</th>
+            <th>Quantity</th>
+            <th>Total Price</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for item in products %}
+        <tr>
+            <td>{{ item.pname }}</td>
+            <td>{{ item.quantity }}</td>
+            <td>₹{{ item.tprice }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<h5 class="text-end">
+    Grand Total : ₹{{ grand_total }}
+</h5>
+
+        <div class="text-center mt-4">
+            <h5 class="text-success">
+                Thank you for shopping with Green Bites!
+            </h5>
+        </div>
+
+        <!-- Download Button -->
+        <div class="text-center mt-4 no-print">
+            <button onclick="downloadBill()" class="btn btn-success px-4">
+                Download Bill
+            </button>
+        </div>
+
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+
+<script>
+    function downloadBill() {
+        window.print();
+    }
+</script>
+{% if messages %}
+    {% for message in messages %}
+        {% if message.tags == 'warning' %}
+        <script>
+            Swal.fire({
+                title:"Ordered successfully",
+                icon: 'success'
+            });
+        </script>
+        {% endif %}
+    {% endfor %}
+{% endif %}
+
+{% endblock %}
